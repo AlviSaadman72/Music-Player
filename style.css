@@ -1,0 +1,279 @@
+/* --- Root Variables and Theme Setup --- */
+:root {
+    --light-bg: #f4f4f9;
+    --light-card-bg: #ffffff;
+    --light-text: #333;
+    --light-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    --dark-bg: #1a1a2e;
+    --dark-card-bg: #2c2c54;
+    --dark-text: #f4f4f9;
+    --dark-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    /* Button Colors */
+    --green: #4CAF50;    /* Play */
+    --golden: #FFC107;   /* Pause */
+    --red: #F44336;      /* Stop */
+    --light-blue: #03A9F4; /* Forward/Rewind */
+
+    /* Default Theme */
+    --main-bg: var(--light-bg);
+    --card-bg: var(--light-card-bg);
+    --text-color: var(--light-text);
+    --box-shadow: var(--light-shadow);
+}
+
+/* Dark Theme Overrides */
+body.dark-theme {
+    --main-bg: var(--dark-bg);
+    --card-bg: var(--dark-card-bg);
+    --text-color: var(--dark-text);
+    --box-shadow: var(--dark-shadow);
+}
+
+/* --- Global Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Splash Screen Design and Animation --- */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--card-bg); /* Use card background for a subtle effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1s ease-out, visibility 1s ease-out;
+}
+
+.splash-text {
+    font-size: 2.5em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--red); /* Highlight the main line */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    
+    /* Animation: Fade-in and subtle pulsing/scale */
+    animation: fadeInScale 2s ease-out forwards, pulse 1.5s infinite alternate 2s;
+    opacity: 0;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}
+
+/* --- Main Player Design (Modern, Robust) --- */
+.player-container {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+/* Top Bar: Clock, Calendar, Toggle */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+}
+
+.datetime-display {
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: var(--text-color);
+    padding: 5px;
+    border-radius: 50%;
+    transition: transform 0.3s, background-color 0.3s;
+}
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(150, 150, 150, 0.1);
+}
+
+/* Track Info and Upload */
+.track-info-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.modern-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+}
+.modern-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.upload-btn {
+    background-color: var(--light-blue);
+    color: white;
+}
+.upload-btn:active {
+    background-color: #0288D1;
+}
+
+.current-track-display {
+    padding: 10px;
+    background-color: rgba(150, 150, 150, 0.1);
+    border-radius: 10px;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#track-name {
+    font-weight: 500;
+    font-size: 1.1em;
+}
+
+/* Playback Controls (Progress Bar) */
+.playback-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+/* Custom Range Slider (Progress Bar) */
+#progress-bar {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: rgba(150, 150, 150, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+}
+#progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    background: var(--light-blue);
+    border-radius: 50%;
+}
+/* For dark theme, ensure the slider thumb is visible */
+body.dark-theme #progress-bar::-webkit-slider-thumb {
+    background: var(--light-blue);
+}
+
+/* Player Buttons Grid */
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.control-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.5em;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.control-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+.control-btn:active {
+    transform: scale(0.98);
+}
+
+/* Specific Button Colors */
+.green-btn { background-color: var(--green); }
+.golden-btn { background-color: var(--golden); }
+.red-btn { background-color: var(--red); }
+.light-blue-btn { background-color: var(--light-blue); }
+
+/* Volume Control */
+.volume-control-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(150, 150, 150, 0.2);
+}
+#volume-slider {
+    flex-grow: 1;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(150, 150, 150, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* Styling the volume slider thumb to match progress bar */
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    background: var(--green);
+    border-radius: 50%;
+}
+body.dark-theme #volume-slider::-webkit-slider-thumb {
+    background: var(--green);
+}
